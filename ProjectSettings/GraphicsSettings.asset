@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!30 &1
+GraphicsSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 14
+  m_BuiltInCustomShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInDefaultShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInDeferredShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInDeferredReflectionsShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInLegacyDeferredShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInDiffuseShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInDiffuseWrapShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInFogShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInFlareShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInImageEffectsShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInParticleDefaultShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInParticleLegacyDefaultShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInParticleVertexLitShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInSpectrumShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInSpriteShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInStandardShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInUIAdditiveShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInUIReplacementShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInUIShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_BuiltInVideoShader:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_AlwaysIncludedShaders: []
+  m_PreloadedShaders: []
+  m_SpritesDefaultMaterial:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_CustomRenderPipeline:
+    m_FileID: 0
+    m_Type: 0
+    m_PathID: 0
+  m_LightsUseLinearIntensity: 0
+  m_LightsUseColorTemperature: 0
+  m_DefaultRenderingPath: 1
+  m_DefaultMobileRenderingPath: 1

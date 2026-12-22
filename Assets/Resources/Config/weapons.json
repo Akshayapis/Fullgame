@@ -1,0 +1,12 @@
+{
+  "weapons": [
+    {"id":"vk416","name":"VK-416 Assault Rifle","kind":0,"auto":true,"damage":14,"headshotMult":2.0,"roundsPerMinute":600,"magSize":30,"reserveStart":90,"reloadTime":2.2,"spreadHip":0.035,"spreadADS":0.008,"recoil":1.0,"range":260,"pellets":1,"zoom":1.0,"price":0},
+    {"id":"viper","name":"Viper SMG","kind":3,"auto":true,"damage":10,"headshotMult":1.8,"roundsPerMinute":850,"magSize":35,"reserveStart":140,"reloadTime":1.8,"spreadHip":0.05,"spreadADS":0.02,"recoil":0.8,"range":150,"pellets":1,"zoom":1.0,"price":0},
+    {"id":"s9","name":"S9 Scatter Shotgun","kind":1,"auto":false,"damage":11,"headshotMult":1.5,"roundsPerMinute":70,"magSize":6,"reserveStart":30,"reloadTime":3.0,"spreadHip":0.09,"spreadADS":0.05,"recoil":3.2,"range":70,"pellets":8,"zoom":1.0,"price":600},
+    {"id":"lr98","name":"LR-98 Bolt Sniper","kind":2,"auto":false,"damage":95,"headshotMult":2.4,"roundsPerMinute":38,"magSize":5,"reserveStart":25,"reloadTime":3.4,"spreadHip":0.12,"spreadADS":0.001,"recoil":4.5,"range":500,"pellets":1,"zoom":6.0,"price":900},
+    {"id":"longbow","name":"Longbow DMR","kind":6,"auto":false,"damage":42,"headshotMult":2.0,"roundsPerMinute":220,"magSize":15,"reserveStart":60,"reloadTime":2.4,"spreadHip":0.06,"spreadADS":0.004,"recoil":2.0,"range":380,"pellets":1,"zoom":3.0,"price":750},
+    {"id":"mg7","name":"MG-7 Machine Gun","kind":5,"auto":true,"damage":12,"headshotMult":1.8,"roundsPerMinute":700,"magSize":75,"reserveStart":150,"reloadTime":4.5,"spreadHip":0.055,"spreadADS":0.018,"recoil":1.3,"range":220,"pellets":1,"zoom":1.0,"price":1000},
+    {"id":"p9","name":"P9 Sidearm","kind":4,"auto":false,"damage":16,"headshotMult":1.9,"roundsPerMinute":280,"magSize":12,"reserveStart":48,"reloadTime":1.4,"spreadHip":0.04,"spreadADS":0.015,"recoil":0.9,"range":120,"pellets":1,"zoom":1.0,"price":0},
+    {"id":"knife","name":"Combat Knife","kind":7,"auto":false,"damage":55,"headshotMult":1.0,"roundsPerMinute":90,"magSize":999,"reserveStart":0,"reloadTime":0.0,"spreadHip":0.0,"spreadADS":0.0,"recoil":0.0,"range":2.2,"pellets":1,"zoom":1.0,"price":0}
+  ]
+}

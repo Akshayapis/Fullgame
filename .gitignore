@@ -1,0 +1,25 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.unitypackage
+sysinfo.txt
+*.apk
+*.aab
+# VS / OS
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+# Secrets - never commit Unity license / signing keys
+*.keystore
+*.jks
+keystore.properties
+UnityLicenseRequest*
+*.lic

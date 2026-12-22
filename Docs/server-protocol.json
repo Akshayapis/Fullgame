@@ -1,0 +1,24 @@
+{
+  "name": "Voidstrike Royale - online protocol (target design, see ONLINE_SERVER.md)",
+  "rewardClaim": {
+    "endpoint": "POST /api/rewards/claim",
+    "headers": { "Authorization": "Bearer <token>", "Content-Type": "application/json" },
+    "request": { "claim": "coins:840:match:Greenland:1:<claim-uuid>:<iso8601-utc>" },
+    "response": { "ok": true, "coins": 15230, "diamonds": 47, "level": 9, "xp": 120 }
+  },
+  "billingVerify": {
+    "endpoint": "POST /api/billing/verify",
+    "request": { "purchaseToken": "<play-billing-token>", "sku": "d1060" },
+    "response": { "ok": true, "diamondsGranted": 1060 }
+  },
+  "matchmaking": {
+    "endpoint": "POST /api/matchmaking/enqueue",
+    "request": { "mode": "BattleRoyale", "map": "Greenland", "region": "ap-south" },
+    "response": { "ticket": "<id>", "etaSeconds": 8 }
+  },
+  "matchSession": {
+    "join": { "endpoint": "wss://game.example.com/join", "payload": { "ticket": "<id>", "token": "<session-token>" } },
+    "tickRateHz": 25,
+    "authority": "server: movement validation, hitscan re-cast, loot ownership, safe-zone phases, rewards"
+  }
+}

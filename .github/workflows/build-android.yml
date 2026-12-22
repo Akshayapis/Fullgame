@@ -1,0 +1,69 @@
+name: Build Android (APK + AAB)
+
+# One-time setup (repo owner):
+#  1. Unity Hub -> Manage License -> Personal (free) -> copy the .ulf contents.
+#  2. GitHub repo -> Settings -> Secrets and variables -> Actions -> New:
+#       UNITY_LICENSE   = contents of the Unity license file (.ulf)
+#       UNITY_EMAIL     = Unity account email
+#       UNITY_PASSWORD  = Unity account password
+#  3. Actions tab -> "Build Android (APK + AAB)" -> Run workflow.
+# GameCI then installs Unity 6000.0.0f1, generates all scenes via
+# Voidstrike.Editor.SceneBuilder, sets player settings via
+# Voidstrike.Editor.AndroidBuild, and builds the APK and the AAB.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "arena/**"]
+    paths-ignore: ["**/*.md", "Docs/**"]
+
+jobs:
+  build-apk:
+    name: Build APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-android-apk-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-android-apk-
+      - name: Build APK (IL2CPP, ARM64)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          unityVersion: 6000.0.0f1
+          androidVersionCode: 1
+          buildMethod: Voidstrike.Editor.AndroidBuild.BuildAndroid
+          customArgs: -buildFormat apk -androidVersionCode 1
+
+  build-aab:
+    name: Build AAB (Play Store)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-android-aab-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-android-aab-
+      - name: Build AAB (IL2CPP, ARM64)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          unityVersion: 6000.0.0f1
+          androidVersionCode: 1
+          buildMethod: Voidstrike.Editor.AndroidBuild.BuildAndroid
+          customArgs: -buildFormat aab -androidVersionCode 1
