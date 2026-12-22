@@ -10,7 +10,7 @@ public class PlayerState
     public string Name;
     public bool IsBot;
     public float X, Y, Z, Yaw;
-    public long LastSeq;
+    public int LastSeq;
     public long LastCommandMs;
     public float Health = 100f;
     public int Kills;
