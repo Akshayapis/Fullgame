@@ -1,0 +1,44 @@
+# Unity generated
+IronHorizon/Library/
+IronHorizon/Temp/
+IronHorizon/Obj/
+IronHorizon/Build/
+IronHorizon/Builds/
+IronHorizon/Logs/
+IronHorizon/UserSettings/
+IronHorizon/MemoryCaptures/
+IronHorizon/Recordings/
+*.csproj
+!IronHorizon/Server/IronHorizon.Server.csproj
+*.sln
+*.unityproj
+*.booproj
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.vscode/
+.idea/
+
+# Keystores and secrets (never commit signing material)
+*.keystore
+*.jks
+*.p12
+*.pfx
+.env
+*.secret
+IronHorizon/Assets/Plugins/Android/ironhorizon-release.keystore
+
+# Server build output
+IronHorizon/Server/bin/
+IronHorizon/Server/obj/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
