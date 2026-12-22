@@ -1,0 +1,13 @@
+{
+  "diamondPacks": [
+    {"id":"d100","diamonds":100,"priceUsd":0.99,"tag":"Starter"},
+    {"id":"d310","diamonds":310,"priceUsd":2.99,"tag":"Popular"},
+    {"id":"d1060","diamonds":1060,"priceUsd":9.99,"tag":"Best value"},
+    {"id":"d2180","diamonds":2180,"priceUsd":19.99,"tag":"Whale pack"}
+  ],
+  "coinPacks": [
+    {"id":"c500","coins":500,"diamondCost":0},
+    {"id":"c2000","coins":2000,"diamondCost":80},
+    {"id":"c10000","coins":10000,"diamondCost":350}
+  ]
+}

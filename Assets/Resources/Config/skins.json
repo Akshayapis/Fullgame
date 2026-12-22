@@ -1,0 +1,22 @@
+{
+  "weaponSkins": [
+    {"id":"std","name":"Standard","price":0,"currency":0,"colorR":0.16,"colorG":0.17,"colorB":0.18,"metallic":0.4},
+    {"id":"gold","name":"24K Gold","price":300,"currency":1,"colorR":0.95,"colorG":0.72,"colorB":0.18,"metallic":0.9},
+    {"id":"neon","name":"Neon Viper","price":450,"currency":1,"colorR":0.62,"colorG":0.2,"colorB":0.95,"metallic":0.6},
+    {"id":"lava","name":"Lava Strike","price":250,"currency":0,"colorR":0.85,"colorG":0.25,"colorB":0.05,"metallic":0.3},
+    {"id":"arctic","name":"Arctic Camo","price":200,"currency":0,"colorR":0.85,"colorG":0.9,"colorB":0.95,"metallic":0.2},
+    {"id":"shadow","name":"Shadow Ops","price":380,"currency":1,"colorR":0.05,"colorG":0.05,"colorB":0.08,"metallic":0.7}
+  ],
+  "outfits": [
+    {"id":"default","name":"Street Fighter","price":0,"currency":0,"shirtR":0.12,"shirtG":0.13,"shirtB":0.16,"pantsR":0.18,"pantsG":0.18,"pantsB":0.2,"mask":0},
+    {"id":"fox","name":"Kitsune Fox","price":499,"currency":1,"shirtR":0.95,"shirtG":0.72,"shirtB":0.06,"pantsR":0.85,"pantsG":0.2,"pantsB":0.05,"mask":1},
+    {"id":"ghost","name":"Ghost Recon","price":700,"currency":1,"shirtR":0.3,"shirtG":0.38,"shirtB":0.3,"pantsR":0.22,"pantsG":0.28,"pantsB":0.22,"mask":2},
+    {"id":"cyclone","name":"Cyclone Rider","price":600,"currency":0,"shirtR":0.95,"shirtG":0.45,"shirtB":0.05,"pantsR":0.1,"pantsG":0.1,"pantsB":0.14,"mask":3}
+  ],
+  "emotes": [
+    {"id":"wave","name":"Wave","price":0,"currency":0},
+    {"id":"dance","name":"Victory Dance","price":150,"currency":0},
+    {"id":"hero","name":"Hero Pose","price":299,"currency":1},
+    {"id":"spray","name":"Spray Paint","price":199,"currency":0}
+  ]
+}
