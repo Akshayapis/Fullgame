@@ -122,6 +122,18 @@ def main():
 
     check(len(cs_files) >= 45, f"Expected >=45 C# scripts, found {len(cs_files)}")
 
+    # Boot flow must register SceneLoader, otherwise GameBootstrap cannot leave Boot.unity.
+    bootstrap = open(os.path.join(UNITY, "Assets", "Scripts", "Core", "GameBootstrap.cs"), encoding="utf-8").read()
+    check("AddComponent<SceneLoader>()" in bootstrap, "GameBootstrap does not register SceneLoader")
+
+    # Mixed System/UnityEngine using files must qualify ambiguous Object and Random references.
+    for rel in cs_files:
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        usings = re.findall(r"^using\s+([\w.]+);", text, re.M)
+        if "System" in usings and "UnityEngine" in usings:
+            for m in re.finditer(r"(?<![.\w])(Object\.Destroy|Random\s*[.(])", strip_cs_comments_and_strings(text)):
+                errors.append(f"{rel}: ambiguous '{m.group(1)}' in file with both System and UnityEngine usings")
+
     # Scenes & EditorBuildSettings GUIDs
     build_settings = open(os.path.join(UNITY, "ProjectSettings", "EditorBuildSettings.asset"), encoding="utf-8").read()
     for guid in re.findall(r"guid: ([0-9a-fA-F]{32})", build_settings):

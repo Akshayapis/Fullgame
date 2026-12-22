@@ -24,6 +24,7 @@ namespace IronHorizon.Core
             GameObject services = new GameObject("CoreServices");
             services.transform.SetParent(transform, false);
 
+            services.AddComponent<SceneLoader>();
             ServiceLocator.Register(services.AddComponent<AudioManager>());
             ServiceLocator.Register(services.AddComponent<ProfileManager>());
             ServiceLocator.Register(services.AddComponent<RewardService>());

@@ -12,9 +12,16 @@ online server, and automated Android APK/AAB build pipelines.
 > **Status / Honesty note:** This repository contains the **complete Unity 6 source project**,
 > generated original artwork, textures, shaders, scenes, the authoritative .NET 8 server, and
 > GitHub Actions build workflows. **Pre-built APK/AAB binaries are not included** because this
-> development sandbox has no Unity Editor, Unity license, JDK, or Android SDK. Follow
+> development sandbox has no Unity Editor, Unity license, JDK, or Android SDK, and the GitHub
+> token used to create this project cannot set repository secrets. Follow
 > [Automated Android Builds](#automated-android-builds) or [Local Build](#local-build) below to
 > produce signed installable binaries. Everything else is implemented end-to-end.
+>
+> **CI status:** `Validate Project` passes (64 C# scripts, 118 types, 5 scenes, 8 prefabs, and
+> `dotnet build` of the .NET 8 authoritative server). `Build Android APK & AAB` parses cleanly and
+> stops at the explicit `Unity license check` step until `UNITY_LICENSE`, `UNITY_EMAIL`, and
+> `UNITY_PASSWORD` are added under **Settings → Secrets and variables → Actions**; then trigger
+> **Actions → Build Android APK & AAB → Run workflow** to generate signed APK and AAB artifacts.
 
 ---
 

@@ -230,7 +230,7 @@ namespace IronHorizon.World
             {
                 Health = 0f;
                 _destroyed = true;
-                CombatEffects fx = CombatEffects.Instance;
+                CombatEffects fx = CombatEffects.Ensure();
                 if (fx != null) fx.SpawnExplosion(transform.position, 9f);
                 if (Occupied)
                 {

@@ -60,7 +60,7 @@ namespace IronHorizon.Combat
             if (!isPlayer) spread *= aiAccuracyMultiplier;
             spread *= 1f + Mathf.Clamp01(_shotCounter / 12f) * 0.3f;
 
-            CombatEffects fx = CombatEffects.Instance;
+            CombatEffects fx = CombatEffects.Ensure();
             Vector3 muzzlePos = muzzle != null ? muzzle.position : origin + baseDir * 0.7f;
 
             bool hitAny = false;

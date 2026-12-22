@@ -101,7 +101,7 @@ namespace IronHorizon.Combat
 
         private void SpawnSmoke(Vector3 pos)
         {
-            CombatEffects fx = CombatEffects.Instance;
+            CombatEffects fx = CombatEffects.Ensure();
             if (fx == null) return;
             for (int i = 0; i < 6; i++)
             {
