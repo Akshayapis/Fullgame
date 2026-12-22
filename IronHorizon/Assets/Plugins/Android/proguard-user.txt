@@ -1,0 +1,4 @@
+-keep class com.unity3d.player.** { *; }
+-keep class com.pro.game.BattlegroundSurvival.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**

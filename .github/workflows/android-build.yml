@@ -1,0 +1,139 @@
+name: Build Android APK & AAB
+
+# Requires Unity 6 license secrets (see README.md "Automated Android Builds"):
+#   UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD
+# Optional signing secrets for release-signed artifacts:
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASS, ANDROID_KEYALIAS_NAME, ANDROID_KEYALIAS_PASS
+#   IH_SERVER_SIGNING_KEY, IH_SERVER_URL
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name (e.g. 1.0.0)'
+        required: false
+        default: '1.0.0'
+      version_code:
+        description: 'Android version code'
+        required: false
+        default: '1'
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 Tools/validate_project.py
+
+  build-apk:
+    needs: validate
+    runs-on: ubuntu-latest
+    env:
+      HAS_LICENSE: ${{ secrets.UNITY_LICENSE != '' }}
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      HAS_SERVER_URL: ${{ secrets.IH_SERVER_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unity license check
+        if: env.HAS_LICENSE != 'true'
+        run: |
+          echo "::error::Unity license secret UNITY_LICENSE is required to build an APK. See README.md."
+          exit 1
+      - name: Decode Android keystore
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > IronHorizon/ironhorizon-release.keystore
+      - name: Write server config
+        if: env.HAS_SERVER_URL == 'true'
+        run: echo "${{ secrets.IH_SERVER_URL }}" > IronHorizon/Assets/Resources/NetworkConfig.txt
+      - name: Build APK (Unity 6)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          IH_OUTPUT_DIR: ${{ github.workspace }}/builds/apk
+          IH_KEYSTORE_PATH: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && format('{0}/IronHorizon/ironhorizon-release.keystore', github.workspace) || '' }}
+          IH_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          IH_KEYALIAS_NAME: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          IH_KEYALIAS_PASS: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+        with:
+          targetPlatform: Android
+          unityVersion: 6000.0.40f1
+          projectPath: IronHorizon
+          buildName: IronHorizon
+          buildsPath: builds/apk
+          buildMethod: IronHorizon.EditorTools.BuildPipeline.BuildAPK
+          androidExportType: androidPackage
+          androidVersionCode: ${{ github.event.inputs.version_code || '1' }}
+          versioning: Custom
+          version: ${{ github.event.inputs.version_name || '1.0.0' }}
+          androidKeystoreName: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'IronHorizon/ironhorizon-release.keystore' || '' }}
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+          androidTargetSdkVersion: 35
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IronHorizon-APK
+          path: builds/apk/**/*.apk
+          if-no-files-found: error
+
+  build-aab:
+    needs: validate
+    runs-on: ubuntu-latest
+    env:
+      HAS_LICENSE: ${{ secrets.UNITY_LICENSE != '' }}
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      HAS_SERVER_URL: ${{ secrets.IH_SERVER_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unity license check
+        if: env.HAS_LICENSE != 'true'
+        run: |
+          echo "::error::Unity license secret UNITY_LICENSE is required to build an AAB. See README.md."
+          exit 1
+      - name: Decode Android keystore
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > IronHorizon/ironhorizon-release.keystore
+      - name: Write server config
+        if: env.HAS_SERVER_URL == 'true'
+        run: echo "${{ secrets.IH_SERVER_URL }}" > IronHorizon/Assets/Resources/NetworkConfig.txt
+      - name: Build AAB (Unity 6)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          IH_OUTPUT_DIR: ${{ github.workspace }}/builds/aab
+          IH_KEYSTORE_PATH: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && format('{0}/IronHorizon/ironhorizon-release.keystore', github.workspace) || '' }}
+          IH_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          IH_KEYALIAS_NAME: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          IH_KEYALIAS_PASS: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+        with:
+          targetPlatform: Android
+          unityVersion: 6000.0.40f1
+          projectPath: IronHorizon
+          buildName: IronHorizon
+          buildsPath: builds/aab
+          buildMethod: IronHorizon.EditorTools.BuildPipeline.BuildAAB
+          androidExportType: androidAppBundle
+          androidVersionCode: ${{ github.event.inputs.version_code || '1' }}
+          versioning: Custom
+          version: ${{ github.event.inputs.version_name || '1.0.0' }}
+          androidKeystoreName: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'IronHorizon/ironhorizon-release.keystore' || '' }}
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+          androidTargetSdkVersion: 35
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IronHorizon-AAB
+          path: builds/aab/**/*.aab
+          if-no-files-found: error

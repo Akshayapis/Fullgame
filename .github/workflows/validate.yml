@@ -1,0 +1,19 @@
+name: Validate Project
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static Unity project validation
+        run: python3 Tools/validate_project.py
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build authoritative server
+        run: dotnet build IronHorizon/Server/IronHorizon.Server.csproj -c Release
