@@ -33,6 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_LICENSE: ${{ secrets.UNITY_LICENSE != '' }}
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      HAS_SERVER_URL: ${{ secrets.IH_SERVER_URL != '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Unity license check
@@ -41,10 +43,10 @@ jobs:
           echo "::error::Unity license secret UNITY_LICENSE is required to build an APK. See README.md."
           exit 1
       - name: Decode Android keystore
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        if: env.HAS_KEYSTORE == 'true'
         run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > IronHorizon/ironhorizon-release.keystore
       - name: Write server config
-        if: ${{ secrets.IH_SERVER_URL != '' }}
+        if: env.HAS_SERVER_URL == 'true'
         run: echo "${{ secrets.IH_SERVER_URL }}" > IronHorizon/Assets/Resources/NetworkConfig.txt
       - name: Build APK (Unity 6)
         uses: game-ci/unity-builder@v4
@@ -86,6 +88,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_LICENSE: ${{ secrets.UNITY_LICENSE != '' }}
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      HAS_SERVER_URL: ${{ secrets.IH_SERVER_URL != '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Unity license check
@@ -94,10 +98,10 @@ jobs:
           echo "::error::Unity license secret UNITY_LICENSE is required to build an AAB. See README.md."
           exit 1
       - name: Decode Android keystore
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        if: env.HAS_KEYSTORE == 'true'
         run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > IronHorizon/ironhorizon-release.keystore
       - name: Write server config
-        if: ${{ secrets.IH_SERVER_URL != '' }}
+        if: env.HAS_SERVER_URL == 'true'
         run: echo "${{ secrets.IH_SERVER_URL }}" > IronHorizon/Assets/Resources/NetworkConfig.txt
       - name: Build AAB (Unity 6)
         uses: game-ci/unity-builder@v4
