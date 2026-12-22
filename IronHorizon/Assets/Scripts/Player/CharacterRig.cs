@@ -38,9 +38,9 @@ namespace IronHorizon.Player
 
         public static CharacterRig Create(Transform parent, bool isPlayer, string skinId = null, string outfitId = null, string weaponSkinId = null)
         {
-            GameObject root = new GameObject("CharacterRig");
-            root.transform.SetParent(parent, false);
-            CharacterRig rig = root.AddComponent<CharacterRig>();
+            GameObject root = PrefabFactory.Instantiate("CharacterRig", Vector3.zero, Quaternion.identity, parent);
+            root.name = "CharacterRig";
+            CharacterRig rig = root.GetOrAdd<CharacterRig>();
             rig.IsPlayer = isPlayer;
             rig.Build(skinId, outfitId, weaponSkinId);
             return rig;

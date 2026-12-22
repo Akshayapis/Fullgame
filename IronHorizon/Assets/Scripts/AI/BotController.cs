@@ -92,7 +92,7 @@ namespace IronHorizon.AI
             _dropThreshold = 0.08f + (float)index / 50f * 0.72f + (float)(rng.NextDouble() - 0.5) * 0.05f;
 
             gameObject.layer = GameConstants.LayerBot;
-            Health = gameObject.AddComponent<HealthComponent>();
+            Health = gameObject.GetOrAdd<HealthComponent>();
             Health.Initialize(BotId, BotName);
             Health.OnDamaged += (info, amount) =>
             {
@@ -133,7 +133,7 @@ namespace IronHorizon.AI
             Rig = CharacterRig.Create(transform, false, skinId, outfitId, "wpn_matte");
             Rig.SetGear(Health.Vest, Health.Helmet, 0);
 
-            Weapon = gameObject.AddComponent<Firearm>();
+            Weapon = gameObject.GetOrAdd<Firearm>();
             Weapon.ownerId = BotId;
             Weapon.ownerName = BotName;
             Weapon.isPlayer = false;

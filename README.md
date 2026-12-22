@@ -63,7 +63,7 @@ IronHorizon/                      Unity 6 project root
       Audio/                      AudioManager, ProceduralAudio
       Editor/                     BuildPipeline, SceneSetup
     Shaders/IH_VertexColor.shader
-    Resources/                    UI/logo.png, UI/splash.png, Textures/*.png, NetworkConfig.txt
+    Resources/                    UI/logo.png, UI/splash.png, Textures/*.png, Prefabs/*.prefab, NetworkConfig.txt
     Plugins/Android/              AndroidManifest.xml, mainTemplate.gradle, proguard-user.txt, res/mipmap-*/app_icon.png
   ProjectSettings/                Unity 6 player, quality, graphics, input, build settings
   Packages/manifest.json

@@ -15,8 +15,8 @@ namespace IronHorizon.Combat
         public static CombatEffects Ensure()
         {
             if (Instance != null) return Instance;
-            GameObject go = new GameObject("CombatEffects");
-            return go.AddComponent<CombatEffects>();
+            GameObject go = PrefabFactory.Instantiate("BattleEffects", Vector3.zero, Quaternion.identity);
+            return go.GetOrAdd<CombatEffects>();
         }
 
         private void Awake()

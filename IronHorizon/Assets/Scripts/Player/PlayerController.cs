@@ -63,7 +63,7 @@ namespace IronHorizon.Player
             string wpnSkin = profile != null ? profile.Data.equippedWeaponSkin : "wpn_matte";
 
             gameObject.layer = GameConstants.LayerPlayer;
-            Health = gameObject.AddComponent<HealthComponent>();
+            Health = gameObject.GetOrAdd<HealthComponent>();
             Health.Initialize(DriverId, profile != null ? profile.Data.displayName : "Survivor");
 
             _cc = gameObject.AddComponent<CharacterController>();
@@ -79,7 +79,7 @@ namespace IronHorizon.Player
             Rig.ApplyCosmetics(skin, outfit, wpnSkin);
             Rig.SetGear(Inventory.Vest, Inventory.Helmet, Inventory.BackpackLevel);
 
-            Weapon = gameObject.AddComponent<Firearm>();
+            Weapon = gameObject.GetOrAdd<Firearm>();
             Weapon.ownerId = DriverId;
             Weapon.ownerName = Health.DisplayName;
             Weapon.isPlayer = true;

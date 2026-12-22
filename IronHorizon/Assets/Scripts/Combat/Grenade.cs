@@ -20,16 +20,18 @@ namespace IronHorizon.Combat
         public static Grenade Throw(Vector3 origin, Vector3 direction, float force, GrenadeType type,
                                     string ownerId, string ownerName)
         {
-            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            GameObject go = PrefabFactory.Instantiate("Grenade", origin, Quaternion.identity);
             go.name = "Grenade_" + type;
             go.layer = GameConstants.LayerDefault;
-            go.transform.position = origin;
-            go.transform.localScale = Vector3.one * 0.18f;
-            Renderer r = go.GetComponent<Renderer>();
-            r.sharedMaterial = Utilities.GetSolidMaterial(type == GrenadeType.Frag ?
+            GameObject visual = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            visual.transform.SetParent(go.transform, false);
+            visual.transform.localScale = Vector3.one * 0.18f;
+            visual.GetComponent<Renderer>().sharedMaterial = Utilities.GetSolidMaterial(type == GrenadeType.Frag ?
                 new Color(0.22f, 0.28f, 0.20f) : new Color(0.72f, 0.72f, 0.74f));
+            Object.Destroy(visual.GetComponent<Collider>());
+            go.GetOrAdd<SphereCollider>().radius = 0.09f;
 
-            Rigidbody rb = go.AddComponent<Rigidbody>();
+            Rigidbody rb = go.GetOrAdd<Rigidbody>();
             rb.mass = 0.6f;
             rb.drag = 0.2f;
             rb.angularDrag = 0.4f;
@@ -37,7 +39,7 @@ namespace IronHorizon.Combat
             rb.velocity = direction.normalized * force + Vector3.up * 2.5f;
             rb.angularVelocity = new Vector3(7f, 3f, 5f);
 
-            Grenade g = go.AddComponent<Grenade>();
+            Grenade g = go.GetOrAdd<Grenade>();
             g.type = type;
             g.ownerId = ownerId;
             g.ownerName = ownerName;

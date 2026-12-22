@@ -88,7 +88,7 @@ namespace IronHorizon.World
             MapDefinition map = MapDatabase.Get(mapId);
             World = WorldBuilder.Build(map, quality);
 
-            Zone = gameObject.AddComponent<SafeZone>();
+            Zone = PrefabFactory.Instantiate("SafeZone", Vector3.zero, Quaternion.identity, transform).GetOrAdd<SafeZone>();
             Zone.Initialize(map.HalfSize, mode == GameMode.Practice);
 
             Loot = gameObject.AddComponent<LootSpawner>();
@@ -97,8 +97,7 @@ namespace IronHorizon.World
             _combatantsRoot = new GameObject("Combatants");
             Vehicles = VehicleSpawner.SpawnAll(World, _combatantsRoot.transform, map.vehicleCount, _rng);
 
-            Plane = new GameObject("Airplane").AddComponent<AirplaneDrop>();
-            Plane.transform.SetParent(transform, false);
+            Plane = PrefabFactory.Instantiate("Airplane", Vector3.zero, Quaternion.identity, transform).GetOrAdd<AirplaneDrop>();
             Plane.StartFlight(map, _rng);
             Plane.OnPlanePassed += () =>
             {
@@ -108,9 +107,9 @@ namespace IronHorizon.World
 
             PlayerCamera = PlayerCamera.Ensure(transform);
             TouchControls = TouchInput.Ensure(transform);
-            GameObject playerGo = new GameObject("Player");
-            playerGo.transform.SetParent(_combatantsRoot.transform, false);
-            Player = playerGo.AddComponent<PlayerController>();
+            GameObject playerGo = PrefabFactory.Instantiate("Combatant", Vector3.zero, Quaternion.identity, _combatantsRoot.transform);
+            playerGo.name = "Player";
+            Player = playerGo.GetOrAdd<PlayerController>();
             ProfileManager profile = ServiceLocator.Get<ProfileManager>();
             if (profile != null) PlayerCamera.Sensitivity = profile.Data.sensitivity;
             Player.Initialize(World, Loot, Vehicles, Plane, PlayerCamera, TouchControls);
@@ -120,9 +119,9 @@ namespace IronHorizon.World
             int botCount = mode == GameMode.Practice ? 24 : GameConstants.TotalCombatants - 1;
             for (int i = 0; i < botCount; i++)
             {
-                GameObject botGo = new GameObject("Bot_" + i);
-                botGo.transform.SetParent(_combatantsRoot.transform, false);
-                BotController bot = botGo.AddComponent<BotController>();
+                GameObject botGo = PrefabFactory.Instantiate("Combatant", Vector3.zero, Quaternion.identity, _combatantsRoot.transform);
+                botGo.name = "Bot_" + i;
+                BotController bot = botGo.GetOrAdd<BotController>();
                 bot.Initialize(i, World, Loot, Zone, Plane, Vehicles, Bots, Player, _rng);
                 bot.Health.OnDeath += info => HandleDeath(bot.Health, info);
                 bot.OnShotFired += (pos, id) => NotifyShotFired(pos, id);

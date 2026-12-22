@@ -25,9 +25,9 @@ namespace IronHorizon.World
 
         public static LootItem Create(Vector3 position, LootType type, int tier, System.Random rng)
         {
-            GameObject go = new GameObject("Loot_" + type);
-            go.transform.position = position + Vector3.up * 0.45f;
-            LootItem item = go.AddComponent<LootItem>();
+            GameObject go = PrefabFactory.Instantiate("LootDrop", position + Vector3.up * 0.45f, Quaternion.identity);
+            go.name = "Loot_" + type;
+            LootItem item = go.GetOrAdd<LootItem>();
             item.Type = type;
             item.Tier = tier;
             item._basePos = go.transform.position;

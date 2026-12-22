@@ -44,11 +44,10 @@ namespace IronHorizon.World
 
         public static Vehicle Create(VehicleType type, Vector3 position, float yaw, Transform parent)
         {
-            GameObject go = new GameObject("Vehicle_" + type);
-            go.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
-            go.transform.SetParent(parent, false);
+            GameObject go = PrefabFactory.Instantiate("Vehicle", position, Quaternion.Euler(0f, yaw, 0f), parent);
+            go.name = "Vehicle_" + type;
             go.layer = GameConstants.LayerVehicle;
-            Vehicle v = go.AddComponent<Vehicle>();
+            Vehicle v = go.GetOrAdd<Vehicle>();
             v.Type = type;
             v.VehicleId = "V-" + go.GetInstanceID();
             v.BuildModel();

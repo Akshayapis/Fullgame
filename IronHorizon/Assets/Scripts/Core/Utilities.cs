@@ -149,6 +149,37 @@ namespace IronHorizon.Core
         }
     }
 
+    /// <summary>Instantiates a real Unity prefab from Resources/Prefabs, falling back to an empty GameObject.</summary>
+    public static class PrefabFactory
+    {
+        public static GameObject Instantiate(string prefabName, Vector3 position, Quaternion rotation, Transform parent = null)
+        {
+            GameObject prefab = Resources.Load<GameObject>("Prefabs/" + prefabName);
+            GameObject go;
+            if (prefab != null)
+            {
+                go = Object.Instantiate(prefab, position, rotation);
+                if (parent != null) go.transform.SetParent(parent, false);
+            }
+            else
+            {
+                go = new GameObject(prefabName);
+                go.transform.SetPositionAndRotation(position, rotation);
+                if (parent != null) go.transform.SetParent(parent, false);
+            }
+            return go;
+        }
+    }
+
+    public static class ComponentExtensions
+    {
+        public static T GetOrAdd<T>(this GameObject go) where T : Component
+        {
+            T comp = go.GetComponent<T>();
+            return comp != null ? comp : go.AddComponent<T>();
+        }
+    }
+
     /// <summary>Monotonic timer for simple profiling and cooldowns.</summary>
     public class Cooldown
     {
