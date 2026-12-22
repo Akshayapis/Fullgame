@@ -65,7 +65,7 @@ public class RewardValidator
 
         var auth = _matches.GetPlayerResult(r.matchId, r.playerId);
         bool authoritativeMatch = auth.HasValue;
-        if (authoritativeMatch.Value)
+        if (authoritativeMatch)
         {
             var (placement, kills, damage, survival, booyah) = auth.Value;
             if (r.kills > kills + 2 || r.damage > damage + 250f || r.survivalSeconds > survival + 20f)
